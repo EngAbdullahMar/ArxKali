@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دليل أدوات كالي لينكس الشامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap");
+
+      body {
+        font-family: "Cairo", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #0f0f23 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+      }
+
+      .tool-card {
+        transition: all 0.3s ease;
+        border-right: 4px solid transparent;
+      }
+
+      .tool-card:hover {
+        transform: translateY(-5px);
+        border-right-color: #00ff41;
+        box-shadow: 0 20px 25px -5px rgba(0, 255, 65, 0.2);
+      }
+
+      .category-tab {
+        transition: all 0.3s ease;
+      }
+
+      .category-tab.active {
+        background: linear-gradient(135deg, #0f0f23 0%, #00ff41 100%);
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+      }
+
+      .search-highlight {
+        background-color: #00ff41;
+        color: #0f0f23;
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-weight: bold;
+      }
+
+      .hacker-glow {
+        box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        border: 1px solid #00ff41;
+      }
+
+      .matrix-bg {
+        background: linear-gradient(45deg, #0f0f23 25%, transparent 25%),
+          linear-gradient(-45deg, #0f0f23 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #1a1a2e 75%),
+          linear-gradient(-45deg, transparent 75%, #1a1a2e 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 matrix-bg">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-5xl font-bold mb-4 text-green-400">
+          ⚡ KALI LINUX ARSENAL ⚡
+        </h1>
+        <p class="text-xl opacity-90 mb-8">
+          🔥 الترسانة الكاملة لأدوات الاختراق والأمن السيبراني 🔥
+        </p>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto">
+          <div class="relative">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="🔍 ابحث عن سلاحك المفضل..."
+              class="w-full px-6 py-4 bg-gray-800 text-green-400 rounded-full text-lg focus:outline-none focus:ring-4 focus:ring-green-400/50 border-2 border-green-400/30 hacker-glow"
+            />
+            <button
+              class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+            >
+              🔍
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav
+      class="bg-gray-800 shadow-lg sticky top-0 z-50 border-b-2 border-green-400/30"
+    >
+      <div class="container mx-auto px-6">
+        <div class="flex overflow-x-auto py-4 space-x-reverse space-x-4">
+          <button
+            class="category-tab active px-6 py-3 rounded-full whitespace-nowrap font-semibold text-white"
+            data-category="all"
+          >
+            🎯 جميع الأسلحة
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="reconnaissance"
+          >
+            🕵️ استطلاع المعلومات
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="scanning"
+          >
+            🔍 المسح والفحص
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="exploitation"
+          >
+            💥 الاستغلال
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="wireless"
+          >
+            📶 الشبكات اللاسلكية
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="forensics"
+          >
+            🔬 الطب الشرعي الرقمي
+          </button>
+          <button
+            class="category-tab px-6 py-3 rounded-full whitespace-nowrap font-semibold bg-gray-700 hover:bg-gray-600 text-green-400 border border-green-400/30"
+            data-category="web"
+          >
+            🕷️ تطبيقات الويب
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+      <!-- Tools Grid -->
+      <div
+        id="toolsContainer"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
+        <!-- Reconnaissance Tools -->
+        <div
+          class="tool-card bg-gray-800 rounded-xl p-6 shadow-lg border border-green-400/20 hover:border-green-400/50"
+          data-category="reconnaissance"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🕵️</span>
+            <h3 class="text-xl font-bold text-green-400">Nmap</h3>
+          </div>
+          <p class="text-gray-300 mb-4">
+            أداة قوية لاكتشاف الشبكات ومسح المنافذ وتحديد الخدمات المتاحة
+          </p>
+
+          <div class="mb-4">
+            <button
+              class="details-btn bg-green-600 text-black px-4 py-2 rounded-lg hover:bg-green-500 transition-colors font-bold border border-green-400 hacker-glow"
+            >
+              🔓 عرض التفاصيل
+            </button>
+          </div>
+
+          <div class="details-content hidden">
+            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-blue-800 mb-2">📋 الوصف المفصل:</h4>
+              <p class="text-blue-700 text-sm leading-relaxed">
+                Nmap (Network Mapper) هي أداة مفتوحة المصدر لاستكشاف الشبكات
+                وتدقيق الأمان. تُستخدم لاكتشاف الأجهزة المتصلة بالشبكة، تحديد
+                المنافذ المفتوحة، معرفة الخدمات المتاحة وإصداراتها، واكتشاف
+                أنظمة التشغيل. تدعم العديد من تقنيات المسح المتقدمة وتوفر نتائج
+                دقيقة وسريعة.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-gray-800 mb-3">💻 أمثلة الاستخدام:</h4>
+              <div class="space-y-3">
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >nmap -sS 192.168.1.1</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    مسح SYN سريع للمنافذ الشائعة
+                  </p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >nmap -sV -O 192.168.1.0/24</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    اكتشاف الخدمات وأنظمة التشغيل لشبكة كاملة
+                  </p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >nmap --script vuln target.com</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    فحص الثغرات باستخدام NSE scripts
+                  </p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >nmap -p- -T4 192.168.1.100</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    مسح جميع المنافذ (1-65535) بسرعة عالية
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-yellow-800 mb-2">
+                ⚙️ الخيارات المهمة:
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-sS</code> SYN
+                  Scan (سريع وخفي)
+                </div>
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-sU</code> UDP
+                  Scan
+                </div>
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-sV</code>
+                  اكتشاف إصدارات الخدمات
+                </div>
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-O</code> اكتشاف
+                  نظام التشغيل
+                </div>
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-A</code> مسح
+                  شامل (OS + Services + Scripts)
+                </div>
+                <div>
+                  <code class="bg-yellow-200 px-2 py-1 rounded">-T4</code> سرعة
+                  المسح (0-5)
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h4 class="font-bold text-red-800 mb-2">⚠️ احتياطات الأمان:</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li>• استخدم فقط على الشبكات التي تملكها أو لديك إذن لفحصها</li>
+                <li>• قد يتم اكتشافك من قبل أنظمة IDS/IPS</li>
+                <li>• استخدم خيارات التخفي مثل -f للتجزئة</li>
+                <li>• تجنب المسح العدواني على الأنظمة الحساسة</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >مسح المنافذ</span
+            >
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >اكتشاف الخدمات</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-gray-800 rounded-xl p-6 shadow-lg border border-green-400/20 hover:border-green-400/50"
+          data-category="reconnaissance"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🌐</span>
+            <h3 class="text-xl font-bold text-green-400">Maltego</h3>
+          </div>
+          <p class="text-gray-300 mb-4">
+            أداة تحليل الروابط والعلاقات لجمع المعلومات من مصادر مختلفة
+          </p>
+
+          <div class="mb-4">
+            <button
+              class="details-btn bg-green-600 text-black px-4 py-2 rounded-lg hover:bg-green-500 transition-colors font-bold border border-green-400 hacker-glow"
+            >
+              🔓 عرض التفاصيل
+            </button>
+          </div>
+
+          <div class="details-content hidden">
+            <div class="bg-purple-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-purple-800 mb-2">📋 الوصف المفصل:</h4>
+              <p class="text-purple-700 text-sm leading-relaxed">
+                Maltego هي منصة قوية لتحليل الروابط والاستخبارات مفتوحة المصدر
+                (OSINT). تساعد في رسم خرائط بصرية للعلاقات بين الأشخاص،
+                المؤسسات، المواقع، والبيانات الرقمية. تجمع المعلومات من مصادر
+                متعددة وتعرضها في شكل رسوم بيانية تفاعلية لفهم الصلات المعقدة.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-gray-800 mb-3">💻 طرق الاستخدام:</h4>
+              <div class="space-y-3">
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >maltego</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    تشغيل الواجهة الرسومية
+                  </p>
+                </div>
+                <div class="bg-blue-100 p-3 rounded">
+                  <p class="text-sm font-semibold text-blue-800">
+                    خطوات العمل:
+                  </p>
+                  <ol class="text-xs text-blue-700 mt-2 space-y-1">
+                    <li>1. إنشاء Graph جديد</li>
+                    <li>2. إضافة Entity (شخص، موقع، إيميل)</li>
+                    <li>3. تشغيل Transforms لجمع البيانات</li>
+                    <li>4. تحليل النتائج والروابط</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-yellow-800 mb-2">
+                🔧 الميزات الرئيسية:
+              </h4>
+              <div class="grid grid-cols-1 gap-2 text-sm">
+                <div>
+                  • <strong>Transforms:</strong> وحدات لجمع البيانات من مصادر
+                  مختلفة
+                </div>
+                <div>
+                  • <strong>Entities:</strong> عناصر البيانات (أشخاص، مواقع،
+                  شركات)
+                </div>
+                <div>• <strong>Graphs:</strong> الرسوم البيانية التفاعلية</div>
+                <div>
+                  • <strong>TDS:</strong> خادم البيانات للمعلومات المتقدمة
+                </div>
+                <div>• <strong>Machines:</strong> سلاسل آلية من Transforms</div>
+              </div>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-green-800 mb-2">📊 حالات الاستخدام:</h4>
+              <ul class="text-green-700 text-sm space-y-1">
+                <li>• التحقيق في الجرائم السيبرانية</li>
+                <li>• تحليل التهديدات الأمنية</li>
+                <li>• البحث عن المعلومات المفتوحة</li>
+                <li>• تحليل الشبكات الاجتماعية</li>
+                <li>• فحص البنية التحتية للمؤسسات</li>
+              </ul>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h4 class="font-bold text-red-800 mb-2">⚠️ ملاحظات مهمة:</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li>• النسخة المجانية محدودة الميزات</li>
+                <li>• يتطلب تسجيل حساب للاستخدام الكامل</li>
+                <li>• احترم خصوصية الأفراد والقوانين المحلية</li>
+                <li>• بعض Transforms تتطلب مفاتيح API خارجية</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >تحليل البيانات</span
+            >
+            <span
+              class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+              >OSINT</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="reconnaissance"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">📡</span>
+            <h3 class="text-xl font-bold text-gray-800">Recon-ng</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            إطار عمل شامل لجمع المعلومات مع وحدات متعددة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">recon-ng</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >جمع المعلومات</span
+            >
+            <span
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+              >وحدات متعددة</span
+            >
+          </div>
+        </div>
+
+        <!-- Scanning Tools -->
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="scanning"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🔍</span>
+            <h3 class="text-xl font-bold text-gray-800">Nessus</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            ماسح ثغرات شامل لتحديد نقاط الضعف في الأنظمة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">nessusd -D</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >مسح الثغرات</span
+            >
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >تقارير مفصلة</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="scanning"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">⚡</span>
+            <h3 class="text-xl font-bold text-gray-800">OpenVAS</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            منصة مفتوحة المصدر لإدارة الثغرات ومسح الأمان
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">openvas-start</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >مفتوح المصدر</span
+            >
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >إدارة الثغرات</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="scanning"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🎯</span>
+            <h3 class="text-xl font-bold text-gray-800">Nikto</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            ماسح ثغرات خوادم الويب للبحث عن ملفات وبرامج خطيرة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">nikto -h target_url</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+              >خوادم الويب</span
+            >
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >فحص سريع</span
+            >
+          </div>
+        </div>
+
+        <!-- Exploitation Tools -->
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="exploitation"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">💥</span>
+            <h3 class="text-xl font-bold text-gray-800">Metasploit</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            إطار عمل شامل لاختبار الاختراق واستغلال الثغرات
+          </p>
+
+          <div class="mb-4">
+            <button
+              class="details-btn bg-green-600 text-black px-4 py-2 rounded-lg hover:bg-green-500 transition-colors font-bold border border-green-400 hacker-glow"
+            >
+              🔓 عرض التفاصيل
+            </button>
+          </div>
+
+          <div class="details-content hidden">
+            <div class="bg-red-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-red-800 mb-2">📋 الوصف المفصل:</h4>
+              <p class="text-red-700 text-sm leading-relaxed">
+                Metasploit هو أقوى إطار عمل لاختبار الاختراق في العالم. يحتوي
+                على آلاف الاستغلالات (Exploits) والحمولات (Payloads) لاختبار
+                أمان الأنظمة. يوفر واجهة موحدة لتنفيذ هجمات معقدة، إدارة
+                الجلسات، وتطوير استغلالات مخصصة. يُستخدم من قبل محترفي الأمان
+                والمخترقين الأخلاقيين حول العالم.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-gray-800 mb-3">💻 أمثلة الاستخدام:</h4>
+              <div class="space-y-3">
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >msfconsole</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    تشغيل واجهة سطر الأوامر
+                  </p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >search ms17-010</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">
+                    البحث عن استغلالات محددة
+                  </p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >use exploit/windows/smb/ms17_010_eternalblue</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">اختيار استغلال معين</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >set RHOSTS 192.168.1.100</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">تحديد الهدف</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >set payload windows/x64/meterpreter/reverse_tcp</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">اختيار الحمولة</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >exploit</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">تنفيذ الهجوم</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-yellow-800 mb-2">
+                🔧 المكونات الرئيسية:
+              </h4>
+              <div class="grid grid-cols-1 gap-2 text-sm">
+                <div>
+                  <strong>Exploits:</strong> كود استغلال الثغرات الأمنية
+                </div>
+                <div>
+                  <strong>Payloads:</strong> الكود المنفذ بعد نجاح الاستغلال
+                </div>
+                <div><strong>Auxiliary:</strong> وحدات مساعدة للمسح والفحص</div>
+                <div>
+                  <strong>Encoders:</strong> لتشفير الحمولات وتجنب الكشف
+                </div>
+                <div><strong>Post:</strong> وحدات ما بعد الاستغلال</div>
+                <div>
+                  <strong>Meterpreter:</strong> حمولة متقدمة للتحكم الكامل
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-blue-800 mb-2">
+                ⚙️ أوامر Meterpreter المهمة:
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">sysinfo</code>
+                  معلومات النظام
+                </div>
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">getuid</code>
+                  المستخدم الحالي
+                </div>
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">ps</code> العمليات
+                  الجارية
+                </div>
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">migrate PID</code>
+                  الانتقال لعملية أخرى
+                </div>
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">hashdump</code>
+                  استخراج كلمات المرور
+                </div>
+                <div>
+                  <code class="bg-blue-200 px-2 py-1 rounded">screenshot</code>
+                  لقطة شاشة
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h4 class="font-bold text-red-800 mb-2">⚠️ تحذيرات مهمة:</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li>• للاستخدام الأخلاقي فقط على الأنظمة المملوكة لك</li>
+                <li>• قد يتسبب في تعطيل الأنظمة المستهدفة</li>
+                <li>• يتطلب معرفة عميقة بالأمان السيبراني</li>
+                <li>• استخدام غير قانوني يعرضك للمساءلة القانونية</li>
+                <li>• احرص على تحديث قاعدة البيانات بانتظام</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >استغلال الثغرات</span
+            >
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >Payloads</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="exploitation"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🔓</span>
+            <h3 class="text-xl font-bold text-gray-800">John the Ripper</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة قوية لكسر كلمات المرور باستخدام طرق مختلفة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">john --wordlist=rockyou.txt hash.txt</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+              >كسر كلمات المرور</span
+            >
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >Dictionary Attack</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="exploitation"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🌊</span>
+            <h3 class="text-xl font-bold text-gray-800">Hydra</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة سريعة لهجمات القوة الغاشمة على خدمات الشبكة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm"
+              >hydra -l admin -P passwords.txt ssh://target</code
+            >
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >Brute Force</span
+            >
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >خدمات متعددة</span
+            >
+          </div>
+        </div>
+
+        <!-- Wireless Tools -->
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="wireless"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">📶</span>
+            <h3 class="text-xl font-bold text-gray-800">Aircrack-ng</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            مجموعة أدوات شاملة لاختبار أمان الشبكات اللاسلكية
+          </p>
+
+          <div class="mb-4">
+            <button
+              class="details-btn bg-green-600 text-black px-4 py-2 rounded-lg hover:bg-green-500 transition-colors font-bold border border-green-400 hacker-glow"
+            >
+              🔓 عرض التفاصيل
+            </button>
+          </div>
+
+          <div class="details-content hidden">
+            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-blue-800 mb-2">📋 الوصف المفصل:</h4>
+              <p class="text-blue-700 text-sm leading-relaxed">
+                Aircrack-ng هي مجموعة شاملة من الأدوات لاختبار أمان الشبكات
+                اللاسلكية. تتضمن أدوات لمراقبة الشبكات، التقاط البيانات، كسر
+                تشفير WEP/WPA/WPA2، وإجراء هجمات مختلفة على الشبكات اللاسلكية.
+                تدعم معظم بطاقات الشبكة اللاسلكية وتوفر واجهات سطر أوامر قوية.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-gray-800 mb-3">💻 الأدوات المتضمنة:</h4>
+              <div class="space-y-3">
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >airmon-ng start wlan0</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">تفعيل وضع المراقبة</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >airodump-ng wlan0mon</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">مسح الشبكات المتاحة</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >aireplay-ng -0 5 -a [BSSID] wlan0mon</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">هجوم إلغاء المصادقة</p>
+                </div>
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >aircrack-ng -w wordlist.txt capture.cap</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">كسر كلمة مرور WPA</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-yellow-800 mb-2">
+                🔧 المكونات الرئيسية:
+              </h4>
+              <div class="grid grid-cols-1 gap-2 text-sm">
+                <div><strong>airmon-ng:</strong> إدارة وضع المراقبة</div>
+                <div>
+                  <strong>airodump-ng:</strong> التقاط البيانات ومراقبة الشبكات
+                </div>
+                <div>
+                  <strong>aireplay-ng:</strong> حقن الحزم وتنفيذ الهجمات
+                </div>
+                <div><strong>aircrack-ng:</strong> كسر تشفير WEP/WPA</div>
+                <div>
+                  <strong>airdecap-ng:</strong> فك تشفير الحزم المُلتقطة
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-green-800 mb-2">📊 أنواع الهجمات:</h4>
+              <ul class="text-green-700 text-sm space-y-1">
+                <li>• هجمات WEP (FMS, PTW, Korek)</li>
+                <li>• هجمات WPA/WPA2 Dictionary</li>
+                <li>• هجمات إلغاء المصادقة (Deauth)</li>
+                <li>• هجمات Fake Authentication</li>
+                <li>• هجمات ARP Replay</li>
+              </ul>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h4 class="font-bold text-red-800 mb-2">⚠️ متطلبات ومحاذير:</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li>• يتطلب بطاقة شبكة تدعم وضع المراقبة</li>
+                <li>• قد يتطلب تعريفات خاصة للبطاقة</li>
+                <li>• استخدم فقط على الشبكات المملوكة لك</li>
+                <li>• قد يستغرق كسر WPA وقتاً طويلاً</li>
+                <li>• تأكد من قوة قاموس كلمات المرور</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >WiFi</span
+            >
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >WEP/WPA</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="wireless"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🎭</span>
+            <h3 class="text-xl font-bold text-gray-800">Kismet</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            كاشف شبكات لاسلكية ومحلل حركة البيانات
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">kismet</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >مراقبة الشبكات</span
+            >
+            <span
+              class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+              >تحليل البيانات</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="wireless"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🔥</span>
+            <h3 class="text-xl font-bold text-gray-800">Wifite</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة آلية لاختبار أمان الشبكات اللاسلكية
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">wifite</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >آلي</span
+            >
+            <span
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+              >سهل الاستخدام</span
+            >
+          </div>
+        </div>
+
+        <!-- Forensics Tools -->
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="forensics"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🔬</span>
+            <h3 class="text-xl font-bold text-gray-800">Autopsy</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            منصة الطب الشرعي الرقمي لتحليل الأقراص الصلبة
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">autopsy</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >تحليل الأقراص</span
+            >
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >واجهة رسومية</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="forensics"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🧬</span>
+            <h3 class="text-xl font-bold text-gray-800">Volatility</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            إطار عمل لتحليل ذاكرة النظام والطب الشرعي
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">volatility -f memory.dump imageinfo</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >تحليل الذاكرة</span
+            >
+            <span
+              class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+              >Malware Analysis</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="forensics"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🕵️‍♂️</span>
+            <h3 class="text-xl font-bold text-gray-800">Binwalk</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة لتحليل واستخراج البيانات من الملفات الثنائية
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">binwalk -e firmware.bin</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+              >تحليل الملفات</span
+            >
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >Firmware</span
+            >
+          </div>
+        </div>
+
+        <!-- Web Application Tools -->
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="web"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🕷️</span>
+            <h3 class="text-xl font-bold text-gray-800">Burp Suite</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            منصة شاملة لاختبار أمان تطبيقات الويب
+          </p>
+
+          <div class="mb-4">
+            <button
+              class="details-btn bg-green-600 text-black px-4 py-2 rounded-lg hover:bg-green-500 transition-colors font-bold border border-green-400 hacker-glow"
+            >
+              🔓 عرض التفاصيل
+            </button>
+          </div>
+
+          <div class="details-content hidden">
+            <div class="bg-orange-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-orange-800 mb-2">📋 الوصف المفصل:</h4>
+              <p class="text-orange-700 text-sm leading-relaxed">
+                Burp Suite هي المنصة الرائدة عالمياً لاختبار أمان تطبيقات الويب.
+                تجمع بين أدوات متعددة في واجهة واحدة لتحليل واختبار التطبيقات.
+                تتضمن Proxy لاعتراض الطلبات، Scanner لاكتشاف الثغرات، Repeater
+                لإعادة الطلبات، وIntruder للهجمات الآلية. تدعم جميع بروتوكولات
+                الويب الحديثة وتوفر إمكانيات تخصيص متقدمة.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-gray-800 mb-3">💻 طريقة الاستخدام:</h4>
+              <div class="space-y-3">
+                <div>
+                  <code
+                    class="bg-gray-800 text-green-400 p-2 rounded block text-sm"
+                    >burpsuite</code
+                  >
+                  <p class="text-xs text-gray-600 mt-1">تشغيل Burp Suite</p>
+                </div>
+                <div class="bg-blue-100 p-3 rounded">
+                  <p class="text-sm font-semibold text-blue-800">
+                    خطوات الإعداد:
+                  </p>
+                  <ol class="text-xs text-blue-700 mt-2 space-y-1">
+                    <li>1. تشغيل Burp وإعداد Proxy على المنفذ 8080</li>
+                    <li>2. إعداد المتصفح لاستخدام Proxy</li>
+                    <li>3. تثبيت شهادة Burp CA</li>
+                    <li>4. بدء اعتراض الطلبات والتحليل</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-yellow-800 mb-2">
+                🔧 الأدوات الرئيسية:
+              </h4>
+              <div class="grid grid-cols-1 gap-2 text-sm">
+                <div>
+                  <strong>Proxy:</strong> اعتراض وتعديل طلبات HTTP/HTTPS
+                </div>
+                <div><strong>Scanner:</strong> فحص آلي للثغرات الأمنية</div>
+                <div><strong>Repeater:</strong> إعادة إرسال وتعديل الطلبات</div>
+                <div><strong>Intruder:</strong> هجمات آلية وفحص المعاملات</div>
+                <div><strong>Sequencer:</strong> تحليل عشوائية الرموز</div>
+                <div><strong>Decoder:</strong> تشفير وفك تشفير البيانات</div>
+              </div>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-4">
+              <h4 class="font-bold text-green-800 mb-2">
+                🎯 الثغرات المكتشفة:
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                <div>• SQL Injection</div>
+                <div>• Cross-Site Scripting (XSS)</div>
+                <div>• CSRF</div>
+                <div>• Directory Traversal</div>
+                <div>• Authentication Bypass</div>
+                <div>• Session Management Issues</div>
+              </div>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h4 class="font-bold text-red-800 mb-2">⚠️ ملاحظات مهمة:</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li>• النسخة المجانية (Community) محدودة الميزات</li>
+                <li>• النسخة المدفوعة (Professional) توفر Scanner متقدم</li>
+                <li>• قد يبطئ تصفح الويب عند تشغيل Proxy</li>
+                <li>• يتطلب فهم عميق لبروتوكولات HTTP</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+              >Proxy</span
+            >
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+              >Scanner</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="web"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">🦊</span>
+            <h3 class="text-xl font-bold text-gray-800">OWASP ZAP</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة مفتوحة المصدر لاختبار أمان تطبيقات الويب
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">zaproxy</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+              >مفتوح المصدر</span
+            >
+            <span
+              class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+              >OWASP</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="tool-card bg-white rounded-xl p-6 shadow-lg"
+          data-category="web"
+        >
+          <div class="flex items-center mb-4">
+            <span class="text-3xl ml-4">💉</span>
+            <h3 class="text-xl font-bold text-gray-800">SQLmap</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            أداة آلية لاكتشاف واستغلال ثغرات حقن SQL
+          </p>
+          <div class="bg-gray-100 p-3 rounded-lg mb-4">
+            <code class="text-sm">sqlmap -u "target_url" --dbs</code>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm"
+              >SQL Injection</span
+            >
+            <span
+              class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+              >آلي</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- No Results Message -->
+      <div id="noResults" class="hidden text-center py-16">
+        <div class="text-6xl mb-4">💀</div>
+        <h3 class="text-2xl font-bold text-red-500 mb-2">
+          🚫 لا توجد أسلحة متاحة
+        </h3>
+        <p class="text-gray-300">
+          جرب البحث بكلمات مختلفة أو اختر فئة أخرى من الترسانة
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t-2 border-green-400">
+      <div class="container mx-auto px-6 text-center">
+        <h3 class="text-2xl font-bold mb-4 text-red-500">⚠️ تحذير أمني</h3>
+        <p class="text-lg mb-6 max-w-4xl mx-auto text-gray-300">
+          🔥 هذه الأدوات مخصصة للمحترفين فقط - للاستخدام الأخلاقي في اختبار
+          الاختراق والأمن السيبراني. يجب الحصول على إذن صريح قبل استخدامها على
+          أي نظام لا تملكه. 🔥
+        </p>
+        <div class="border-t border-green-400/30 pt-6">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+          >
+            <div class="text-green-400 font-bold">
+              <p>© 2024 KALI LINUX ARSENAL</p>
+              <p class="text-sm">
+                Developed by <span class="text-white">ABDULLAH Al-asaad</span>
+              </p>
+            </div>
+            <div class="text-center">
+              <p class="text-gray-400 text-sm">
+                للأغراض التعليمية والأخلاقية فقط
+              </p>
+              <p class="text-red-400 text-xs font-bold">استخدم بحذر ومسؤولية</p>
+            </div>
+            <div class="text-green-400 font-bold">
+              <p class="text-lg">ARX-Tech</p>
+              <p class="text-xs text-gray-400">Cybersecurity Solutions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      const toolsContainer = document.getElementById("toolsContainer");
+      const noResults = document.getElementById("noResults");
+      const categoryTabs = document.querySelectorAll(".category-tab");
+      const toolCards = document.querySelectorAll(".tool-card");
+
+      let currentCategory = "all";
+
+      // Search function
+      function searchTools() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        toolCards.forEach((card) => {
+          const title = card.querySelector("h3").textContent.toLowerCase();
+          const description = card.querySelector("p").textContent.toLowerCase();
+          const category = card.dataset.category;
+
+          const matchesSearch =
+            searchTerm === "" ||
+            title.includes(searchTerm) ||
+            description.includes(searchTerm);
+
+          const matchesCategory =
+            currentCategory === "all" || category === currentCategory;
+
+          if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+            visibleCount++;
+
+            // Highlight search terms
+            if (searchTerm !== "") {
+              highlightText(card, searchTerm);
+            } else {
+              removeHighlight(card);
+            }
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Show/hide no results message
+        if (visibleCount === 0) {
+          toolsContainer.style.display = "none";
+          noResults.classList.remove("hidden");
+        } else {
+          toolsContainer.style.display = "grid";
+          noResults.classList.add("hidden");
+        }
+      }
+
+      // Highlight search terms
+      function highlightText(card, searchTerm) {
+        const title = card.querySelector("h3");
+        const description = card.querySelector("p");
+
+        [title, description].forEach((element) => {
+          const originalText = element.textContent;
+          const regex = new RegExp(`(${searchTerm})`, "gi");
+          element.innerHTML = originalText.replace(
+            regex,
+            '<span class="search-highlight">$1</span>'
+          );
+        });
+      }
+
+      // Remove highlights
+      function removeHighlight(card) {
+        const highlighted = card.querySelectorAll(".search-highlight");
+        highlighted.forEach((span) => {
+          span.outerHTML = span.textContent;
+        });
+      }
+
+      // Category filtering
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          // Update active tab
+          categoryTabs.forEach((t) => {
+            t.classList.remove("active");
+            t.classList.add(
+              "bg-gray-700",
+              "hover:bg-gray-600",
+              "text-green-400",
+              "border",
+              "border-green-400/30"
+            );
+          });
+
+          tab.classList.add("active");
+          tab.classList.remove(
+            "bg-gray-700",
+            "hover:bg-gray-600",
+            "text-green-400",
+            "border",
+            "border-green-400/30"
+          );
+
+          // Update current category
+          currentCategory = tab.dataset.category;
+
+          // Re-run search with new category
+          searchTools();
+        });
+      });
+
+      // Search input event listener
+      searchInput.addEventListener("input", searchTools);
+
+      // Smooth scrolling for better UX
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Add loading animation for tool cards
+      window.addEventListener("load", () => {
+        toolCards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+
+          setTimeout(() => {
+            card.style.transition = "all 0.5s ease";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 100);
+        });
+      });
+
+      // Details toggle functionality
+      document.addEventListener("click", function (e) {
+        if (e.target.classList.contains("details-btn")) {
+          const card = e.target.closest(".tool-card");
+          const detailsContent = card.querySelector(".details-content");
+          const button = e.target;
+
+          if (detailsContent.classList.contains("hidden")) {
+            detailsContent.classList.remove("hidden");
+            button.textContent = "إخفاء التفاصيل";
+            button.classList.remove("bg-blue-500", "hover:bg-blue-600");
+            button.classList.add("bg-red-500", "hover:bg-red-600");
+
+            // Smooth scroll to show the expanded content
+            setTimeout(() => {
+              detailsContent.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+              });
+            }, 100);
+          } else {
+            detailsContent.classList.add("hidden");
+            button.textContent = "عرض التفاصيل";
+            button.classList.remove("bg-red-500", "hover:bg-red-600");
+            button.classList.add("bg-blue-500", "hover:bg-blue-600");
+          }
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'970467aa22808ee1',t:'MTc1NTM4MzcyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
